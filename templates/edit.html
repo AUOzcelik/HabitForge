@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Edit Habit
+{% endblock %}
+
+{% block main %}
+<h2>Edit Habit</h2>
+
+<form action="{{ url_for('edit', habit_id=habit.id) }}" method="post">
+    <div class="mb-3">
+        <label for="name" class="form-label">Habit Name</label>
+        <input type="text" id="name" name="name" class="form-control" value="{{ habit.name }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="priority" class="form-label">Priority</label>
+        <select id="priority" name="priority" class="form-select" required>
+            <option value="High" {% if habit.priority == 'High' %}selected{% endif %}>High</option>
+            <option value="Medium" {% if habit.priority == 'Medium' %}selected{% endif %}>Medium</option>
+            <option value="Low" {% if habit.priority == 'Low' %}selected{% endif %}>Low</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

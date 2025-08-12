@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Delete Habit
+{% endblock %}
+
+{% block main %}
+    <h2>Delete Habit</h2>
+    <p>Are you sure you want to delete the habit "<strong>{{ habit.name }}</strong>"?</p>
+
+    <form action="{{ url_for('delete', habit_id=habit.id) }}" method="post" class="p-3 border rounded bg-light">
+        <button type="submit" class="btn btn-primary me-2">Yes, delete</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}
